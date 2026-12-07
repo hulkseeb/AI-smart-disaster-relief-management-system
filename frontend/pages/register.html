@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create account · Relief Manager</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/theme.js"></script>
+</head><body>
+  <div class="login-wrap">
+    <div class="card login">
+      <div class="brand" style="padding:0;color:var(--text)"><i>🌊</i>Relief Manager</div>
+      <h2>Victim account</h2>
+      <p>Enter the NID and phone number your relief team recorded. Your username will be your Victim ID.</p>
+      <form id="f">
+        <input id="nid" placeholder="National ID (NID)" inputmode="numeric" required autofocus>
+        <input id="phone" placeholder="Phone number" inputmode="numeric" required>
+        <input id="pw" type="password" placeholder="Choose a password (8+ characters)" minlength="8" required>
+        <input id="cf" type="password" placeholder="Confirm password" required>
+        <button>Create account</button>
+        <div id="err" class="err"></div>
+      </form>
+      <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">Already registered? <a href="login.html" style="color:var(--brand);font-weight:600">Sign in</a></p>
+    </div>
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/register.js"></script>
+</body></html>
