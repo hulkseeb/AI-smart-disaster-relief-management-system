@@ -71,7 +71,8 @@ def login(body: Login, request: Request):
     if not u or not verify(body.password, u["Password_Hash"]):
         raise HTTPException(401, "Invalid username or password")
     execute("UPDATE app_user SET Last_Login=NOW() WHERE User_ID=%s", (u["User_ID"],))
-    user = {"User_ID": u["User_ID"], "Full_Name": u["Full_Name"], "Role": u["Role"], "Victim_ID": u.get("Victim_ID")}
+    user = {"User_ID": u["User_ID"], "Full_Name": u["Full_Name"], "Role": u["Role"],
+            "Victim_ID": u.get("Victim_ID"), "Divisions": u.get("Divisions")}
     request.session["user"] = user
     return {"user": user}
 
@@ -122,6 +123,20 @@ def writer(user=Depends(current_user)):
     if user["Role"] not in ("Admin", "Coordinator"):
         raise HTTPException(403, "Your role cannot change data")
     return user
+
+
+def division_scope(user):
+    """Which divisions this user may manage, as text like 'Sylhet' or 'Dhaka,Mymensingh'.
+    None means no limit (Admin, NGO officer, volunteer). A Coordinator gets the divisions saved on
+    their account, read fresh from the database so an Admin's change applies immediately."""
+    if user["Role"] != "Coordinator":
+        return None
+    rows = query("SELECT Divisions FROM app_user WHERE User_ID=%s AND Is_Active=1", (user["User_ID"],))
+    raw = (rows[0]["Divisions"] if rows else "") or ""
+    divs = ",".join(p.strip() for p in raw.split(",") if p.strip())
+    if not divs:
+        raise HTTPException(403, "No division is assigned to your account. Please contact the Admin.")
+    return divs
 
 
 def victim_only(user=Depends(current_user)):

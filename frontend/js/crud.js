@@ -41,7 +41,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': 
 
 const ent = new URLSearchParams(location.search).get('e') || 'zone';
 const CF = CFG[ent] || CFG.zone;
-const canEdit = ['Admin', 'Coordinator'].includes(user.Role);
+const canEdit = user.Role === 'Admin' || (user.Role === 'Coordinator' && ent !== 'organization');
 
 renderLayout(CF.title).innerHTML = `
   <div class="card">
@@ -107,6 +107,10 @@ async function openForm(i) {
 
     if (name === CF.pk) {
       return `<label>${label}<input value="${editing ? val : nextId}" disabled></label>`;
+    }
+    if (name === 'Division' && user.Role === 'Coordinator' && user.Divisions) {
+      const own = user.Divisions.split(',').map(o => `<option ${val === o ? 'selected' : ''}>${o}</option>`).join('');
+      return `<label>${label}${editing ? '' : ' *'}<select name="${name}" required>${own}</select></label>`;
     }
     if (type === 'select') {
       const options = opts.map(o => `<option ${val === o ? 'selected' : ''}>${o}</option>`).join('');
