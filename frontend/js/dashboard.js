@@ -1,4 +1,5 @@
-const el = renderLayout('Live Situation Dashboard');
+const division = user.Role === 'Coordinator' && user.Divisions ? ' · ' + user.Divisions.replaceAll(',', ', ') : '';
+const el = renderLayout('Live Situation Dashboard' + division);
 el.innerHTML = `
   <div class="cards" id="stats"></div>
   <div class="grid">
@@ -41,6 +42,11 @@ async function load() {
   drawZones(layer, zones);
   $('alerts').innerHTML = alerts.map(a =>
     `<div class="alert ${a.Severity}"><b>${a.Alert_Type.replace('_', ' ')}</b>${a.Message}</div>`).join('') || 'No alerts';
+
+  if (user.Role === 'Coordinator' && zones.length && !window.fitted) {
+    map.fitBounds(zones.map(z => [z.Latitude, z.Longitude]), { padding: [40, 40], maxZoom: 10 });
+    window.fitted = true;
+  }
 
   // ---- stock levels (horizontal bars, red when a store is low) ----
   if (stockChart) stockChart.destroy();

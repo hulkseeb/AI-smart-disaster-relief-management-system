@@ -35,7 +35,7 @@ function renderLayout(title) {
     ${sidebar}
     <div>
       <header id="topbar"><h2>${title}</h2>
-        <div class="user"><div style="text-align:right;line-height:1.2"><b style="color:var(--text)">${user.Full_Name}</b><br><small>${user.Role.replace('_',' ')}</small></div>
+        <div class="user"><div style="text-align:right;line-height:1.2"><b style="color:var(--text)">${user.Full_Name}</b><br><small>${user.Role.replace('_',' ')}${user.Divisions ? ' · ' + user.Divisions.replaceAll(',', ', ') : ''}</small></div>
         <div class="avatar">${user.Full_Name[0].toUpperCase()}</div>
         <button class="btn-ghost" onclick="openPw()">Change password</button>
         <button class="btn-ghost" onclick="logout()">Logout</button></div></header>
