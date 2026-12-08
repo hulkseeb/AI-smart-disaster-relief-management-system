@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Nov 28, 2026 at 07:32 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Host: localhost
+-- Generation Time: Dec 08, 2026 at 10:57 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -496,6 +496,7 @@ CREATE TABLE `app_user` (
   `Full_Name` varchar(100) DEFAULT NULL,
   `Role` enum('Admin','Coordinator','NGO_Officer','Volunteer','Victim') NOT NULL DEFAULT 'Volunteer',
   `Organization_ID` varchar(10) DEFAULT NULL,
+  `Divisions` varchar(100) DEFAULT NULL,
   `Volunteer_ID` varchar(10) DEFAULT NULL,
   `Victim_ID` varchar(10) DEFAULT NULL,
   `Is_Active` tinyint(1) NOT NULL DEFAULT 1,
@@ -507,18 +508,25 @@ CREATE TABLE `app_user` (
 -- Dumping data for table `app_user`
 --
 
-INSERT INTO `app_user` (`User_ID`, `Username`, `Password_Hash`, `Full_Name`, `Role`, `Organization_ID`, `Volunteer_ID`, `Victim_ID`, `Is_Active`, `Created_At`, `Last_Login`) VALUES
-(1, 'admin', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'System Administrator', 'Admin', NULL, NULL, NULL, 1, '2026-11-10 03:43:20', '2026-11-22 22:28:08'),
-(2, 'coordinator1', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Sylhet Division)', 'Coordinator', NULL, NULL, NULL, 1, '2026-11-10 03:43:20', '2026-11-22 22:53:59'),
-(3, 'coordinator2', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Mymensingh Division)', 'Coordinator', NULL, NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
-(4, 'ngo_brac', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'BRAC Field Officer', 'NGO_Officer', 'O002', NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
-(5, 'ngo_redcrescent', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Red Crescent Officer', 'NGO_Officer', 'O001', NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
-(6, 'ngo_haor', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Haor Aid Officer', 'NGO_Officer', 'O007', NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
-(7, 'ngo_sylhet', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Sylhet Relief Officer', 'NGO_Officer', 'O006', NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
-(8, 'ngo_kurigram', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Char Aid Officer', 'NGO_Officer', 'O008', NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
-(9, 'volunteer1', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Shamim Reza', 'Volunteer', NULL, 'VL0047', NULL, 1, '2026-11-10 03:43:20', '2026-11-22 22:02:09'),
-(10, 'volunteer2', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Md. Joynal Abedin', 'Volunteer', NULL, 'VL0052', NULL, 1, '2026-11-10 03:43:20', NULL),
-(11, 'volunteer3', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Mintu Mia', 'Volunteer', NULL, 'VL0074', NULL, 1, '2026-11-10 03:43:20', NULL);
+INSERT INTO `app_user` (`User_ID`, `Username`, `Password_Hash`, `Full_Name`, `Role`, `Organization_ID`, `Divisions`, `Volunteer_ID`, `Victim_ID`, `Is_Active`, `Created_At`, `Last_Login`) VALUES
+(1, 'admin', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'System Administrator', 'Admin', NULL, NULL, NULL, NULL, 1, '2026-11-10 03:43:20', '2026-11-22 22:28:08'),
+(2, 'coord_sylhet', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Sylhet Division)', 'Coordinator', NULL, 'Sylhet', NULL, NULL, 1, '2026-11-10 03:43:20', '2026-12-04 22:42:37'),
+(3, 'coord_dhaka', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Dhaka Division)', 'Coordinator', NULL, 'Dhaka', NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
+(4, 'ngo_brac', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'BRAC Field Officer', 'NGO_Officer', 'O002', NULL, NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
+(5, 'ngo_redcrescent', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Red Crescent Officer', 'NGO_Officer', 'O001', NULL, NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
+(6, 'ngo_haor', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Haor Aid Officer', 'NGO_Officer', 'O007', NULL, NULL, NULL, 1, '2026-11-10 03:43:20', '2026-12-04 22:45:33'),
+(7, 'ngo_sylhet', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Sylhet Relief Officer', 'NGO_Officer', 'O006', NULL, NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
+(8, 'ngo_kurigram', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Char Aid Officer', 'NGO_Officer', 'O008', NULL, NULL, NULL, 1, '2026-11-10 03:43:20', NULL),
+(9, 'volunteer1', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Shamim Reza', 'Volunteer', NULL, NULL, 'VL0047', NULL, 1, '2026-11-10 03:43:20', '2026-12-04 22:46:11'),
+(10, 'volunteer2', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Md. Joynal Abedin', 'Volunteer', NULL, NULL, 'VL0052', NULL, 1, '2026-11-10 03:43:20', NULL),
+(11, 'volunteer3', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Mintu Mia', 'Volunteer', NULL, NULL, 'VL0074', NULL, 1, '2026-11-10 03:43:20', NULL),
+(12, 'V00006', '$2b$10$jIk43ChNVU/VCbRFuWTqB.XJsrbRW2pZUM3AAnRZrUALF5tgxOf3q', 'Alamgir Hossain', 'Victim', NULL, NULL, NULL, 'V00006', 1, '2026-12-04 22:47:02', '2026-12-04 22:47:02'),
+(13, 'coord_chattogram', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Chattogram Division)', 'Coordinator', NULL, 'Chattogram', NULL, NULL, 1, '2026-12-08 15:56:28', NULL),
+(14, 'coord_khulna', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Khulna Division)', 'Coordinator', NULL, 'Khulna', NULL, NULL, 1, '2026-12-08 15:56:28', NULL),
+(15, 'coord_rajshahi', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Rajshahi Division)', 'Coordinator', NULL, 'Rajshahi', NULL, NULL, 1, '2026-12-08 15:56:28', NULL),
+(16, 'coord_rangpur', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Rangpur Division)', 'Coordinator', NULL, 'Rangpur', NULL, NULL, 1, '2026-12-08 15:56:28', NULL),
+(17, 'coord_barishal', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Barishal Division)', 'Coordinator', NULL, 'Barishal', NULL, NULL, 1, '2026-12-08 15:56:28', NULL),
+(18, 'coord_mymensingh', '$2b$10$mT7BSwSDMEGPvPsMSVvQ/eQVWTBxr.2RYsV2RtOKJ7JagQY4Js9aq', 'Relief Coordinator (Mymensingh Division)', 'Coordinator', NULL, 'Mymensingh', NULL, NULL, 1, '2026-12-08 15:57:00', NULL);
 
 -- --------------------------------------------------------
 
@@ -18747,7 +18755,7 @@ ALTER TABLE `allocation_plan`
 -- AUTO_INCREMENT for table `app_user`
 --
 ALTER TABLE `app_user`
-  MODIFY `User_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `User_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `delivery_ledger`
