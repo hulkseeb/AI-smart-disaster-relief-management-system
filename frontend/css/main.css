@@ -129,3 +129,40 @@ textarea:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px color
 :root:not([data-theme="dark"]) .vp .big{color:var(--brand)}
 
 @media(max-width:900px){#app{grid-template-columns:1fr}#sidebar{display:none}.grid{grid-template-columns:1fr}main{padding:16px}}
+
+/* ============ DEMAND FORECAST ============ */
+.forecast-toolbar{display:grid;grid-template-columns:2fr 1.2fr 1.2fr 1fr auto;gap:12px;align-items:end;margin-bottom:16px}
+.forecast-toolbar label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:600}
+.forecast-toolbar select{width:100%;min-width:0}
+.fc-message{min-height:20px;margin:0 2px 12px;font-size:13px;color:var(--muted)}
+.fc-message.success{color:var(--ok)}.fc-message.error{color:var(--crit)}
+.fc-stats{margin-bottom:16px}
+.fc-stat-value{font-size:clamp(17px,2vw,25px)!important;overflow-wrap:anywhere}
+.fc-chart-card,.fc-table-card{margin-bottom:16px}
+.fc-chartbox{height:340px}
+.fc-heading{display:flex;justify-content:space-between;align-items:center}
+.table-scroll{overflow-x:auto}
+.fc-table-card table{min-width:760px}
+.fc-table-card td,.fc-table-card th{white-space:nowrap}
+@media(max-width:1050px){.forecast-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.forecast-toolbar button{grid-column:1/-1}}
+@media(max-width:560px){.forecast-toolbar{grid-template-columns:1fr}.fc-chartbox{height:280px}}
+
+/* Allocation optimizer */
+.allocation-toolbar{margin-bottom:14px}
+.allocation-fields{display:grid;grid-template-columns:minmax(190px,1fr) minmax(210px,1fr) auto;gap:16px;align-items:end}
+.allocation-min{display:flex;align-items:center;gap:8px}.allocation-min input{max-width:110px}.allocation-min span{color:var(--muted)}
+.allocation-run button{white-space:nowrap}
+.allocation-note,.allocation-notes{color:var(--muted);font-size:12px;line-height:1.6;margin:12px 0 0}
+.allocation-plans{display:grid;gap:14px;margin-top:16px}
+.allocation-plan{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--bg)}
+.allocation-plan-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.allocation-plan-head h4{margin:0 0 4px}.allocation-mini-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.allocation-mini-stats span{display:flex;flex-direction:column;gap:3px;background:var(--chip);padding:10px;border-radius:8px;min-width:0}
+.allocation-mini-stats b{font-size:17px}.allocation-mini-stats small{font-size:11px;color:var(--muted)}
+.allocation-status{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 9px;font-size:11px;color:var(--muted);white-space:nowrap}
+.allocation-status.Approved{color:var(--ok)}.allocation-status.Rejected{color:var(--crit)}
+.allocation-tag{font-size:10px;border-radius:12px;padding:3px 8px;background:var(--chip);color:var(--ok);vertical-align:middle}
+.allocation-best td{background:var(--chip)}.allocation-explanation{min-width:260px;max-width:440px;white-space:normal;line-height:1.5}
+.allocation-plan details{margin-top:8px}.allocation-plan summary{cursor:pointer;color:var(--brand);font-size:13px;padding:8px 0}
+.allocation-plan .table-wrap{overflow:auto;max-width:100%}.allocation-plan table{min-width:850px}
+@media(max-width:760px){.allocation-fields{grid-template-columns:1fr}.allocation-run button{width:100%}.allocation-mini-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.allocation-plan-head{flex-direction:column}}
