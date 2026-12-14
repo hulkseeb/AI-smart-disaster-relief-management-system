@@ -11,6 +11,10 @@ from .auth import router as auth_router
 from .routers.crud import router as crud_router
 from .routers.dashboard import router as dashboard_router
 from .routers.victim_portal import router as victim_router
+from .routers.forecast import router as forecast_router
+from .routers.allocation import router as allocation_router
+from .routers.evaluation import router as evaluation_router
+from .routers.ai_enhancements import router as ai_enhancements_router
 
 app = FastAPI(title="Relief Manager")
 app.add_middleware(
@@ -39,6 +43,10 @@ async def db_down(request, exc):
 app.include_router(auth_router)
 app.include_router(dashboard_router)
 app.include_router(victim_router)
+app.include_router(forecast_router)
+app.include_router(allocation_router)
+app.include_router(evaluation_router)
+app.include_router(ai_enhancements_router)
 app.include_router(crud_router)
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
