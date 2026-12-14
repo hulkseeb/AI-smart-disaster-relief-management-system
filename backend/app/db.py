@@ -31,3 +31,12 @@ def execute(sql, params=()):
             return cur.execute(sql, params)
     finally:
         conn.close()
+
+def execute_many(sql, rows):
+    """Execute a batch using one database connection."""
+    conn = pymysql.connect(**CFG)
+    try:
+        with conn.cursor() as cur:
+            return cur.executemany(sql, rows)
+    finally:
+        conn.close()

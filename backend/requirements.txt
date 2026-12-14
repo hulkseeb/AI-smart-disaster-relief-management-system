@@ -3,3 +3,10 @@ uvicorn[standard]
 pymysql
 bcrypt
 itsdangerous
+numpy
+pandas
+scikit-learn
+joblib
+pulp[cbc]>=2.8,<4
+
+pytest>=8,<10

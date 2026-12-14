@@ -1,7 +1,7 @@
 const A = 'Admin', C = 'Coordinator', N = 'NGO_Officer', V = 'Volunteer', P = 'Victim';
 const MENU = [
   ['Operations'],
-  ['📊 Live Dashboard','dashboard.html',[A,C,N]], ['📈 Demand Forecast','forecast.html',[A,C]],
+  ['📊 Live Dashboard','dashboard.html',[A,C,N]], ['📈 Demand Forecast','forecast.html',[A,C]], ['🧪 AI Evaluation','evaluation.html',[A,C,N]],
   ['🧮 Allocation Plans','allocation.html',[A,C,N]], ['🚨 Unreached Zones','unreached.html',[A,C]],
   ['📦 Deliveries','deliveries.html',[A,C,N]], ['🔗 Ledger','ledger.html',[A,C]],
   ['Management'],
