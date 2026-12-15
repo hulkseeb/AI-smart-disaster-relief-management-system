@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from ..auth import division_scope, staff, writer
 from ..db import query
 from ..services.allocation_service import generate_plans, get_plans, approve_plan, reject_plan
+from ..services import coverage_service
 
 router = APIRouter(prefix="/api/allocation", tags=["Allocation Optimizer"])
 
@@ -11,6 +12,7 @@ router = APIRouter(prefix="/api/allocation", tags=["Allocation Optimizer"])
 class GenerateRequest(BaseModel):
     disaster_id: str = Field(min_length=1, max_length=10)
     min_critical_coverage: float = Field(default=0.60, ge=0.10, le=1.0)
+    refresh_coverage: bool = False  # Feature 3: recalculate zone gap scores first so the plan uses fresh priorities
 
 
 def _visible_disaster(disaster_id, scope):
@@ -44,7 +46,13 @@ def generate(body: GenerateRequest, user=Depends(writer)):
     scope = division_scope(user)
     _visible_disaster(body.disaster_id, scope)
     try:
-        return generate_plans(body.disaster_id, user["User_ID"], scope, body.min_critical_coverage)
+        refreshed = None
+        if body.refresh_coverage:
+            cov = coverage_service.recalculate(body.disaster_id, user_id=user["User_ID"], scope=scope, source="allocation")
+            refreshed = {"as_of": cov["as_of"], "summary": cov["summary"]}
+        result = generate_plans(body.disaster_id, user["User_ID"], scope, body.min_critical_coverage)
+        result["coverage_refreshed"] = refreshed
+        return result
     except ValueError as exc:
         raise HTTPException(409, str(exc))
     except RuntimeError as exc:

@@ -10,6 +10,7 @@ import pymysql
 
 from ..db import CFG, query
 from .optimizer import MAX_DISTANCE_KM, baseline, solve
+from .receipt_service import generate_code
 
 
 def _distance_km(a_lat, a_lon, b_lat, b_lon):
@@ -252,10 +253,11 @@ def approve_plan(plan_id, user_id, division_scope=None):
                 cur.execute(
                     """INSERT INTO relief_distribution
                        (Dis_ID,Zone_ID,Organization_ID,Resource_ID,Quantity,Dis_Date,Dis_Status,
-                        Disaster_ID,Source_Inventory_ID,Plan_Line_ID)
-                       VALUES (%s,%s,%s,%s,%s,CURDATE(),'In Transit',%s,%s,%s)""",
+                        Disaster_ID,Source_Inventory_ID,Plan_Line_ID,Receipt_Code)
+                       VALUES (%s,%s,%s,%s,%s,CURDATE(),'In Transit',%s,%s,%s,%s)""",
                     (dis_id, line["To_Zone_ID"], line["From_Organization_ID"], line["Resource_ID"],
-                     line["Quantity"], plan["Disaster_ID"], line["From_Inventory_ID"], line["Line_ID"]),
+                     line["Quantity"], plan["Disaster_ID"], line["From_Inventory_ID"], line["Line_ID"],
+                     generate_code()),  # Feature 4: random, non-guessable receipt code issued at dispatch
                 )
                 # Existing database triggers decrement inventory and append the delivery-ledger hash.
                 cur.execute("UPDATE allocation_line SET Status='Dispatched' WHERE Line_ID=%s", (line["Line_ID"],))

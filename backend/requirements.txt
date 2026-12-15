@@ -10,3 +10,5 @@ joblib
 pulp[cbc]>=2.8,<4
 
 pytest>=8,<10
+segno>=1.6
+httpx>=0.27
