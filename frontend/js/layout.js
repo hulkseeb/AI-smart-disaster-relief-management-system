@@ -3,7 +3,7 @@ const MENU = [
   ['Operations'],
   ['📊 Live Dashboard','dashboard.html',[A,C,N]], ['📈 Demand Forecast','forecast.html',[A,C]], ['🧪 AI Evaluation','evaluation.html',[A,C,N]],
   ['🧮 Allocation Plans','allocation.html',[A,C,N]], ['🚨 Unreached Zones','zone-monitoring.html',[A,C,N]],
-  ['📦 Deliveries','delivery-tracking.html',[A,C,N,V]], ['🔗 Ledger','delivery-ledger.html',[A,C]],
+  ['🙋 Volunteer Matching','volunteer-matching.html',[A,C,N,V]], ['📦 Deliveries','delivery-tracking.html',[A,C,N,V]], ['🔗 Ledger','delivery-ledger.html',[A,C]],
   ['Management'],
   ['🗺️ Zones','crud.html?e=zone',[A,C]], ['🏕️ Shelters','crud.html?e=shelter',[A,C]],
   ['👥 Victims','crud.html?e=victim',[A,C]], ['🙋 Volunteers','crud.html?e=volunteer',[A,C]],
@@ -22,7 +22,7 @@ function renderLayout(title) {
     return document.createElement('div');
   }
 
-  const cur = ['delivery-tracking.html', 'zone-monitoring.html', 'delivery-ledger.html'].includes(page) ? page : page + location.search;
+  const cur = ['delivery-tracking.html', 'zone-monitoring.html', 'delivery-ledger.html', 'volunteer-matching.html'].includes(page) ? page : page + location.search;
   const visible = MENU.filter(m => m.length === 1 || m[2].includes(user.Role));
   const links = visible.map((m, i) => m.length === 1
     ? (visible[i + 1] && visible[i + 1].length > 1 ? `<small>${m[0]}</small>` : '')
