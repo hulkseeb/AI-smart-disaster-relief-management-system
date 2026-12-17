@@ -1,6 +1,7 @@
 const division = user.Role === 'Coordinator' && user.Divisions ? ' · ' + user.Divisions.replaceAll(',', ', ') : '';
 const el = renderLayout('Live Situation Dashboard' + division);
 el.innerHTML = `
+  <div class="live-bar"><span class="live-pill connecting" id="liveStatus">Connecting…</span><span id="liveInfo" class="muted"></span></div>
   <div class="cards" id="stats"></div>
   <div class="grid">
     <div class="card"><h3>Zone status map</h3><div id="map"></div></div>
@@ -17,7 +18,9 @@ el.innerHTML = `
   <div class="grid">
     <div class="card"><h3>Top gap scores</h3><canvas id="chart" height="120"></canvas></div>
     <div class="card"><h3>Zones needing attention</h3><table id="tbl"></table></div>
-  </div>`;
+  </div>
+  <div class="card"><div class="fc-heading"><h3 style="margin:0">Event timeline</h3>
+    <div class="tl-filters" id="tlFilters"></div></div><ol class="tl" id="timeline"><li class="muted">Loading…</li></ol></div>`;
 
 Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#6b7a90';
 
@@ -123,5 +126,50 @@ async function load() {
 function showError(x) {
   $('stats').innerHTML = `<div class="card" style="grid-column:1/-1;color:var(--crit)"><b>Could not load the dashboard:</b> ${x.message}</div>`;
 }
+// ---- event timeline (Feature 6) ----
+const KIND = { alert: ['🚨', 'Alerts'], report: ['🆘', 'Reports'], delivery: ['✅', 'Deliveries'], dispatch: ['🚚', 'Dispatches'],
+               volunteer: ['🙋', 'Volunteers'], coverage: ['📊', 'Coverage'], ledger: ['🔗', 'Ledger'] };
+let tlEvents = [], tlFilter = 'all', tlSeen = null;
+const tlEsc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(t) {
+  const sec = Math.max(0, (Date.now() - new Date(t.replace(' ', 'T')).getTime()) / 1000);
+  if (sec < 60) return 'just now';
+  if (sec < 3600) return Math.floor(sec / 60) + ' min ago';
+  if (sec < 86400) return Math.floor(sec / 3600) + ' h ago';
+  return Math.floor(sec / 86400) + ' d ago';
+}
+function renderTimeline() {
+  const kinds = [...new Set(tlEvents.map(e => e.kind))];
+  $('tlFilters').innerHTML = ['all', ...kinds].map(k => `<button type="button" class="tl-chip ${tlFilter === k ? 'on' : ''}" data-k="${k}">${k === 'all' ? 'All' : (KIND[k] || ['', k])[1]}</button>`).join('');
+  $('tlFilters').querySelectorAll('button').forEach(b => b.onclick = () => { tlFilter = b.dataset.k; renderTimeline(); });
+  const shown = tlEvents.filter(e => tlFilter === 'all' || e.kind === tlFilter);
+  $('timeline').innerHTML = shown.map(e => `<li class="tl-item ${tlSeen && !tlSeen.has(e.key) ? 'fresh' : ''}">
+      <span class="tl-dot ${tlEsc(e.severity)}">${(KIND[e.kind] || ['•'])[0]}</span>
+      <div><b>${tlEsc(e.title)}</b>${e.zone ? ` <span class="muted">· ${tlEsc(e.zone)}</span>` : ''}<br><span>${tlEsc(e.detail || '')}</span></div>
+      <time title="${tlEsc(e.time)}">${ago(e.time)}</time></li>`).join('') || '<li class="muted">No events yet.</li>';
+}
+async function loadTimeline() {
+  const { events } = await api('/timeline?limit=40');
+  const keys = new Set(events.map(e => e.key));
+  renderTimelineFrom(events);
+  tlSeen = keys;
+}
+function renderTimelineFrom(events) { tlEvents = events; renderTimeline(); }
+
+// ---- live updates (Feature 6): the server pushes a message whenever something changes ----
+const REASON = { alerts: 'alerts', reports: 'emergency reports', deliveries: 'deliveries', coverage: 'zone coverage', volunteers: 'volunteers',
+                 stock: 'stock levels', shelters: 'shelter occupancy', ledger: 'ledger' };
+function setLive(state) {
+  const pill = $('liveStatus');
+  pill.className = 'live-pill ' + (state === 'live' ? 'live' : state === 'polling' ? 'polling' : 'connecting');
+  pill.textContent = state === 'live' ? '● Live' : state === 'polling' ? 'Updating every 30 s' : 'Reconnecting…';
+}
+async function refreshAll(reasons) {
+  await Promise.all([load(), loadTimeline()]).catch(() => {});
+  const names = (reasons || []).filter(r => REASON[r]).map(r => REASON[r]);
+  $('liveInfo').textContent = 'Updated ' + new Date().toLocaleTimeString() + (names.length ? ' · changed: ' + names.join(', ') : '');
+}
 load().catch(showError);
-listen(() => load().catch(() => {}));
+loadTimeline().catch(() => { $('timeline').innerHTML = '<li class="muted">The timeline could not be loaded.</li>'; });
+listen(refreshAll, setLive);
+setInterval(() => { if (tlEvents.length) renderTimeline(); }, 60000);   // keep "5 min ago" labels fresh
