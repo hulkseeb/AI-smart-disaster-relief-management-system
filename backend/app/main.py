@@ -19,6 +19,8 @@ from .routers.coverage import router as coverage_router
 from .routers.alerts import router as alerts_router
 from .routers.delivery import router as delivery_router
 from .routers.ledger import router as ledger_router
+from .routers.matching import router as matching_router
+from .routers.live import router as live_router
 
 app = FastAPI(title="Relief Manager")
 app.add_middleware(
@@ -55,6 +57,8 @@ app.include_router(coverage_router)   # Feature 3
 app.include_router(alerts_router)     # Feature 3
 app.include_router(delivery_router)   # Feature 4
 app.include_router(ledger_router)     # Feature 4
+app.include_router(matching_router)   # Feature 5
+app.include_router(live_router)       # Feature 6
 app.include_router(crud_router)
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"

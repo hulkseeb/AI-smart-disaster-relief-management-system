@@ -219,3 +219,35 @@ textarea:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px color
 @media(max-width:1000px){.pm-split,.pm-detail-grid{grid-template-columns:1fr}.pm-toolbar{grid-template-columns:1fr 1fr}.pm-comp{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-verify,.dt-confirm{grid-template-columns:1fr}}
 @media print{#sidebar,#topbar,.dl-actions,.theme-float{display:none!important}}
 .muted{color:var(--muted)}.table-wrap{overflow:auto;max-width:100%}
+
+/* ============ PHASE 5 + 6: VOLUNTEER MATCHING, LIVE DASHBOARD ============ */
+.vm-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);gap:16px;margin-bottom:16px;align-items:start}
+.vm-tasks{max-height:620px}
+.vm-urg{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;color:#fff;font-weight:700;font-size:13px;background:var(--muted)}
+.vm-urg.u5{background:var(--crit)}.vm-urg.u4{background:#f97316}.vm-urg.u3{background:var(--watch)}.vm-urg.u2,.vm-urg.u1{background:var(--ok)}
+.vm-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.vm-score{text-align:right;white-space:nowrap}.vm-score b{font-size:20px}.vm-score small{color:var(--muted)}
+.vm-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line);margin:6px 0 4px}.vm-bar i{display:block;height:100%}
+.vm-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:12px 0 0;flex-wrap:wrap}
+.vm-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.vm-map{height:260px;margin-top:12px;border-radius:12px;overflow:hidden}
+.ok-text{color:var(--ok)}
+#vmDialog label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:10px}
+.live-bar{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:12px}
+.live-pill{display:inline-block;padding:4px 11px;border-radius:99px;font-weight:700;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.live-pill.live{color:var(--ok);border-color:var(--ok)}
+.live-pill.live::first-letter{animation:livepulse 1.6s ease-in-out infinite}
+.live-pill.polling,.live-pill.connecting{color:var(--watch);border-color:var(--watch)}
+@keyframes livepulse{50%{opacity:.25}}
+.tl{list-style:none;margin:12px 0 0;padding:0;max-height:430px;overflow:auto}
+.tl-item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.tl-item time{color:var(--muted);font-size:12px;white-space:nowrap}
+.tl-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--chip);border:2px solid var(--line);font-size:14px}
+.tl-dot.Critical{border-color:var(--crit)}.tl-dot.Warning{border-color:var(--watch)}
+.tl-item.fresh{animation:tlflash 2.4s ease-out}
+@keyframes tlflash{from{background:var(--chip)}to{background:transparent}}
+.tl-filters{display:flex;gap:6px;flex-wrap:wrap}
+.tl-chip{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer}
+.tl-chip.on{color:var(--text);border-color:var(--text)}
+@media(prefers-reduced-motion:reduce){.tl-item.fresh,.live-pill.live::first-letter{animation:none}}
+@media(max-width:1000px){.vm-split{grid-template-columns:1fr}}
