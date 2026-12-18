@@ -296,23 +296,79 @@ Interactive documentation (Swagger) is available at **http://localhost:8000/docs
 
 ## Tests
 
+This project uses **pytest** to test the backend functionality, including AI enhancement, resource allocation, unreached-zone detection, delivery verification, volunteer matching, live dashboard services, and authentication.
+
+### 1. Requirements
+
+- Python 3.10 or later
+- pip
+- MySQL (required only for database integration tests)
+
+### 2. Navigate to the Backend Directory
+
 ```bash
 cd backend
-python3 -m pytest
 ```
 
-Most tests need no database: scoring rules, alert decisions, receipt codes, hash-chain tamper cases (edited, deleted, reordered and newest-deleted entries), matching rules and the live change detector.
+### 3. Create and Activate a Virtual Environment
 
-Some tests exercise the real database. They confirm deliveries and ledger rows can never be deleted, so run them **only against a throwaway database**:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
-1. Create an empty database `disaster_relief_test`.
-2. Import `database/disaster_relief.sql` and then `database/phase3_4_migration.sql` into it.
-3. Run:
-   ```bash
-   RELIEF_TEST_DB=disaster_relief_test python3 -m pytest
-   ```
+### 4. Install Dependencies
 
-Without `RELIEF_TEST_DB` the database tests are skipped, so a plain `pytest` is always safe.
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run All Tests
+
+Run the complete test suite:
+
+```bash
+python3 -m pytest -v
+```
+
+For a shorter test summary:
+
+```bash
+python3 -m pytest -q
+```
+
+### 6. Run Individual Test Modules
+
+The following commands run tests for individual features. Execute them from the `backend` directory.
+
+| Test Area | Command |
+|---|---|
+| AI Enhancement (Feature 1) | `python3 -m pytest tests/test_ai_enhancements.py -v` |
+| Smart Allocation Optimizer (Feature 2) | `python3 -m pytest tests/test_optimizer.py -v` |
+| Unreached-Zone Detection (Feature 3) | `python3 -m pytest tests/test_coverage_scoring.py -v` |
+| Verified Delivery Ledger (Feature 4) | `python3 -m pytest tests/test_ledger_chain.py -v` |
+| Delivery Database (Feature 4) | `python3 -m pytest tests/test_delivery_db.py -v` |
+| Volunteer Matching (Feature 5) | `python3 -m pytest tests/test_matching_scoring.py -v` |
+| Live Dashboard Service (Feature 6) | `python3 -m pytest tests/test_live_service.py -v` |
+| Database Integration (Features 5 and 6) | `python3 -m pytest tests/test_features_5_6_db.py -v` |
+| Authentication and Security | `python3 -m pytest tests/test_auth.py -v` |
+
+### 7. Database Integration Testing
+
+Database integration tests require a separate test database.
+
+1. Create a MySQL database named `disaster_relief_test`.
+2. Import `database/disaster_relief.sql`.
+3. Import `database/phase3_4_migration.sql`.
+4. Run the database-enabled test suite:
+
+```bash
+RELIEF_TEST_DB=disaster_relief_test python3 -m pytest -v
+```
+
+**Important:** Always use a separate test database. Do not run integration tests against your production or regular development database.
+
+Database-dependent tests are skipped when `RELIEF_TEST_DB` is not configured.
 
 ---
 
